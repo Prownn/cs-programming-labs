@@ -30,10 +30,12 @@ def can_burn(power, fuel):
 def simulate_step(height, speed, fuel, power, gravity, thrust_step):
     if can_burn(power, fuel):
         speed = speed + gravity - thrust_step * power
-        if speed <= 0: speed = 0
+        if speed <= 0:
+            speed = 0
         fuel = fuel - power
         height = height - speed
-        if height <= 0: height = 0
+        if height <= 0:
+            height = 0
     return height, speed, fuel
 def get_status(height, speed, safe_speed=2):
     if height > 0:
@@ -46,3 +48,4 @@ def format_state(height, speed, fuel):
     return f"Высота: {height} | Скорость: {speed} | Топливо: {fuel}"
 
 main()
+
